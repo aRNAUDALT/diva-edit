@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Diva Edit</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #fdfcfb;
+    --surface:   #f9f7f5;
+    --border:    #e8e2de;
+    --border-lt: #f0ece9;
+    --accent:    #c9748a;
+    --accent-dk: #a8576d;
+    --accent-lt: #e8b4c0;
+    --muted:     #a89a96;
+    --text:      #1c1815;
+    --text-md:   #4a4240;
+    --sparkle1:  #e8a0b0;
+    --sparkle2:  #f0c8d2;
+    --sparkle3:  #d4607c;
+    --tag-bg:    rgba(201,116,138,0.08);
+    --tag-border:rgba(201,116,138,0.25);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family:'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ── SPARKLE CANVAS ── */
+  #sparkle-canvas {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.55;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 44px;
+    background:rgba(253,252,251,0.94);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--text);
+    letter-spacing:0.01em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .nav-logo-star {
+    display:inline-block;
+    font-style:normal;
+    font-size:0.9rem;
+    animation:spin-slow 6s linear infinite;
+    color:var(--accent);
+  }
+
+  @keyframes spin-slow {
+    0%   { transform: rotate(0deg) scale(1); }
+    50%  { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  .nav-right { display:flex; align-items:center; gap:32px; }
+
+  .nav-links { display:flex; gap:26px; list-style:none; }
+
+  .nav-links a {
+    font-weight:300;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    text-decoration:none;
+    transition:color 0.2s;
+  }
+
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent); font-weight:400; }
+
+  .nav-contact {
+    font-size:0.7rem;
+    letter-spacing:0.08em;
+    color:var(--muted);
+    text-decoration:none;
+    border-left:1px solid var(--border);
+    padding-left:28px;
+    transition:color 0.2s;
+  }
+  .nav-contact:hover { color:var(--accent); }
+
+  /* ── PAGES ── */
+  .page { display:none; min-height:100vh; padding-top:58px; position:relative; z-index:1; }
+  .page.active { display:block; animation:pgIn 0.4s ease; }
+
+  @keyframes pgIn {
+    from { opacity:0; transform:translateY(8px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ══════════════════════════════════════
+     HOME PAGE
+  ══════════════════════════════════════ */
+  .home-hero {
+    padding:80px 44px 64px;
+    max-width:1020px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border-bottom:1px solid var(--border);
+  }
+
+  .home-hero-left {
+    padding-right:52px;
+    border-right:1px solid var(--border);
+  }
+
+  .home-kicker {
+    font-size:0.68rem;
+    font-weight:400;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent-lt);
+    margin-bottom:18px;
+  }
+
+  .home-title {
+    font-family:'Cormorant Garamond', serif;
+    font-weight:300;
+    font-size:clamp(3.2rem,7vw,5.8rem);
+    line-height:0.93;
+    color:var(--text);
+    letter-spacing:-0.01em;
+    margin-bottom:8px;
+  }
+
+  .home-title em { font-style:italic; color:var(--accent); }
+
+  .home-tagline {
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--muted);
+    margin-top:18px;
+    font-weight:300;
+  }
+
+  .home-hero-right {
+    padding-left:52px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    gap:24px;
+  }
+
+  .home-desc {
+    font-size:0.875rem;
+    font-weight:300;
+    color:var(--text-md);
+    line-height:1.8;
+  }
+
+  .category-pills {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .pill {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 14px;
+    border:1px solid var(--tag-border);
+    background:var(--tag-bg);
+    border-radius:2px;
+    font-size:0.68rem;
+    font-weight:400;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    cursor:pointer;
+    transition:all 0.2s;
+    text-decoration:none;
+  }
+
+  .pill:hover { background:var(--accent); color:white; border-color:var(--accent); }
+
+  .pill-icon { font-size:0.85rem; }
+
+  /* ── SHOP SECTIONS ── */
+  .shop-wrap {
+    max-width:1020px;
+    margin:0 auto;
+    padding:0 44px 80px;
+  }
+
+  .shop-section {
+    border-bottom:1px solid var(--border);
+    opacity:0;
+    transform:translateY(14px);
+    animation:rowIn 0.55s ease forwards;
+  }
+
+  .shop-section:nth-child(1){animation-delay:0.05s}
+  .shop-section:nth-child(2){animation-delay:0.15s}
+  .shop-section:nth-child(3){animation-delay:0.25s}
+  .shop-section:nth-child(4){animation-delay:0.35s}
+
+  @keyframes rowIn {
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .shop-header {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:28px 0 20px;
+  }
+
+  .shop-title {
+    font-family:'Cormorant Garamond', serif;
+    font-weight:400;
+    font-size:1.2rem;
+    color:var(--text);
+    white-space:nowrap;
+  }
+
+  .shop-rule { flex:1; height:1px; background:var(--border-lt); }
+
+  .shop-cs-badge {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:3px 10px;
+    border:1px solid var(--border);
+    border-radius:2px;
+    font-size:0.62rem;
+    font-weight:400;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+
+  .cs-dot {
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--accent-lt);
+    animation:blink 1.8s ease infinite;
+    flex-shrink:0;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .shop-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--border-lt);
+    margin-bottom:28px;
+  }
+
+  .shop-item {
+    background:var(--bg);
+    padding:20px 18px;
+    transition:background 0.15s;
+  }
+
+  .shop-item:hover { background:var(--surface); }
+
+  .shop-item-icon { margin-bottom:14px; opacity:0.7; }
+
+  .shop-item-name {
+    font-size:0.82rem;
+    font-weight:400;
+    color:var(--text-md);
+    margin-bottom:4px;
+  }
+
+  .shop-item-desc {
+    font-size:0.72rem;
+    font-weight:300;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  .shop-item.cs-item {
+    opacity:0.5;
+    cursor:default;
+  }
+
+  .shop-coming-bar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 0 24px;
+    gap:16px;
+  }
+
+  .shop-coming-text {
+    font-size:0.78rem;
+    font-weight:300;
+    color:var(--muted);
+    line-height:1.6;
+    font-style:italic;
+  }
+
+  .notify-btn {
+    flex-shrink:0;
+    padding:9px 22px;
+    border:1px solid var(--border);
+    background:transparent;
+    font-family:'DM Sans', sans-serif;
+    font-size:0.68rem;
+    font-weight:400;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-md);
+    cursor:pointer;
+    transition:all 0.2s;
+    border-radius:2px;
+  }
+
+  .notify-btn:hover { background:var(--accent); border-color:var(--accent); color:white; }
+
+  /* ══════════════════════════════════════
+     SERVICES PAGE (Lash Divas dropdown)
+  ══════════════════════════════════════ */
+  .svc-wrap {
+    max-width:760px;
+    margin:0 auto;
+    padding:0 44px 80px;
+  }
+
+  .svc-hero {
+    padding:72px 0 48px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:0;
+  }
+
+  .svc-hero-kicker {
+    font-size:0.68rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent-lt);
+    margin-bottom:12px;
+  }
+
+  .svc-hero-title {
+    font-family:'Cormorant Garamond', serif;
+    font-weight:300;
+    font-size:clamp(2.4rem,5vw,4rem);
+    line-height:1;
+    color:var(--text);
+  }
+
+  .svc-hero-title em { font-style:italic; color:var(--accent); }
+
+  .svc-hero-sub {
+    font-size:0.82rem;
+    font-weight:300;
+    color:var(--muted);
+    margin-top:14px;
+    line-height:1.7;
+  }
+
+  /* ACCORDION */
+  .accord-block {
+    border-bottom:1px solid var(--border);
+    opacity:0;
+    animation:rowIn 0.5s ease forwards;
+  }
+
+  .accord-block:nth-child(1){animation-delay:0.05s}
+  .accord-block:nth-child(2){animation-delay:0.18s}
+  .accord-block:nth-child(3){animation-delay:0.31s}
+
+  .accord-trigger {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 0;
+    cursor:pointer;
+    user-select:none;
+    gap:16px;
+  }
+
+  .accord-trigger:hover .accord-title { color:var(--accent); }
+
+  .accord-left { display:flex; align-items:center; gap:14px; }
+
+  .accord-title {
+    font-family:'Cormorant Garamond', serif;
+    font-weight:400;
+    font-size:1.2rem;
+    color:var(--text);
+    transition:color 0.2s;
+  }
+
+  .accord-count {
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    font-weight:300;
+  }
+
+  .accord-arrow {
+    width:20px; height:20px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.65rem;
+    color:var(--muted);
+    transition:transform 0.3s, background 0.2s, border-color 0.2s;
+    flex-shrink:0;
+  }
+
+  .accord-block.open .accord-arrow {
+    transform:rotate(180deg);
+    background:var(--accent);
+    border-color:var(--accent);
+    color:white;
+  }
+
+  .accord-body {
+    display:none;
+    padding-bottom:8px;
+  }
+
+  .accord-block.open .accord-body { display:block; }
+
+  .price-row {
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    padding:11px 0;
+    border-top:1px solid var(--border-lt);
+    gap:16px;
+    cursor:default;
+    border-radius:2px;
+    transition:background 0.15s;
+  }
+
+  .price-row:hover {
+    background:var(--surface);
+    margin:0 -8px;
+    padding:11px 8px;
+  }
+
+  .row-label {
+    font-size:0.875rem;
+    font-weight:300;
+    color:var(--text-md);
+  }
+
+  .row-price {
+    font-family:'Cormorant Garamond', serif;
+    font-size:1rem;
+    font-weight:600;
+    color:var(--accent);
+    white-space:nowrap;
+    text-align:right;
+  }
+
+  /* COMING SOON in services */
+  .accord-block.cs-block .accord-title { color:var(--muted); }
+
+  .cs-price-row {
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    padding:11px 0;
+    border-top:1px solid var(--border-lt);
+    opacity:0.45;
+    cursor:pointer;
+    border-radius:2px;
+    transition:opacity 0.2s, background 0.15s;
+  }
+
+  .cs-price-row:hover { opacity:0.75; background:var(--surface); margin:0 -8px; padding:11px 8px; }
+
+  .cs-price-row .row-label { font-size:0.875rem; font-weight:300; color:var(--text-md); }
+
+  .cs-price-row .row-cs-tag {
+    font-size:0.65rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent-lt);
+    text-align:right;
+  }
+
+  .cs-notify-bar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0 24px;
+    border-top:1px solid var(--border-lt);
+    margin-top:4px;
+    gap:16px;
+  }
+
+  .cs-notify-text {
+    font-size:0.78rem;
+    font-weight:300;
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  /* CONTACT BAR */
+  .contact-bar {
+    margin-top:48px;
+    border:1px solid var(--border);
+    padding:28px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    background:var(--surface);
+  }
+
+  .contact-bar-left { }
+
+  .contact-bar-label {
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+
+  .contact-details {
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  .contact-item {
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .contact-item-icon { opacity:0.6; display:inline-flex; align-items:center; }
+  .contact-item-icon svg { stroke: var(--accent); }
+  .pill-icon { display:inline-flex; align-items:center; line-height:1; }
+  .shop-item-icon svg { stroke: var(--accent); display:block; }
+
+  .contact-item-val {
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--accent);
+  }
+
+  .contact-cta {
+    flex-shrink:0;
+    padding:11px 26px;
+    background:var(--accent);
+    color:white;
+    border:none;
+    font-family:'DM Sans', sans-serif;
+    font-size:0.7rem;
+    font-weight:400;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border-radius:2px;
+    transition:background 0.2s;
+    text-decoration:none;
+    display:inline-block;
+  }
+
+  .contact-cta:hover { background:var(--accent-dk); }
+
+  /* ══════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════ */
+  footer {
+    border-top:1px solid var(--border);
+    padding:20px 44px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--surface);
+    position:relative;
+    z-index:1;
+  }
+
+  .footer-logo {
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--muted);
+  }
+
+  .footer-copy {
+    font-size:0.68rem;
+    font-weight:300;
+    letter-spacing:0.08em;
+    color:var(--muted);
+  }
+
+  /* ══════════════════════════════════════
+     MODAL
+  ══════════════════════════════════════ */
+  .modal-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(20,16,14,0.5);
+    z-index:200;
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(8px);
+  }
+
+  .modal-overlay.open { display:flex; }
+
+  .modal {
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:44px 40px;
+    max-width:380px;
+    width:90%;
+    position:relative;
+    animation:pgIn 0.3s ease;
+  }
+
+  .modal-close {
+    position:absolute;
+    top:14px; right:16px;
+    background:none; border:none;
+    font-size:1rem; color:var(--muted);
+    cursor:pointer; line-height:1;
+  }
+
+  .modal-eyebrow {
+    font-size:0.66rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent-lt);
+    margin-bottom:10px;
+  }
+
+  .modal-title {
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.8rem;
+    font-weight:400;
+    color:var(--text);
+    margin-bottom:8px;
+    line-height:1.1;
+  }
+
+  .modal-sub {
+    font-size:0.82rem;
+    font-weight:300;
+    color:var(--muted);
+    margin-bottom:28px;
+    line-height:1.65;
+  }
+
+  .modal-input {
+    width:100%;
+    padding:11px 14px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    font-family:'DM Sans', sans-serif;
+    font-weight:300;
+    font-size:0.875rem;
+    color:var(--text);
+    outline:none;
+    margin-bottom:10px;
+    border-radius:2px;
+    transition:border-color 0.2s;
+  }
+
+  .modal-input:focus { border-color:var(--accent); }
+
+  .modal-submit {
+    width:100%;
+    padding:12px;
+    background:var(--accent);
+    color:white;
+    border:none;
+    font-family:'DM Sans', sans-serif;
+    font-weight:400;
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border-radius:2px;
+    transition:background 0.2s;
+  }
+
+  .modal-submit:hover { background:var(--accent-dk); }
+
+  .modal-success {
+    display:none;
+    text-align:center;
+    padding:16px 0 0;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--accent);
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════ */
+  @media (max-width:640px) {
+    nav { padding:0 20px; }
+    .nav-contact { display:none; }
+    .home-hero { grid-template-columns:1fr; padding:48px 20px 40px; }
+    .home-hero-left { border-right:none; border-bottom:1px solid var(--border); padding-right:0; padding-bottom:28px; margin-bottom:28px; }
+    .home-hero-right { padding-left:0; }
+    .shop-wrap, .svc-wrap { padding-left:20px; padding-right:20px; }
+    .shop-grid { grid-template-columns:1fr 1fr; }
+    .contact-bar { flex-direction:column; align-items:flex-start; }
+    footer { padding:16px 20px; flex-direction:column; gap:6px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SPARKLE CANVAS ── -->
+<canvas id="sparkle-canvas"></canvas>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-star">✦</span>
+    The Diva Edit
+  </div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#" class="active" onclick="showPage('home',this);return false">Shop</a></li>
+      <li><a href="#" onclick="showPage('services',this);return false">Lash & Brow</a></li>
+    </ul>
+    <a href="tel:0620545526" class="nav-contact">0620 545 526</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HOME — SHOP PAGE
+══════════════════════════════════════ -->
+<div class="page active" id="home">
+
+  <div class="home-hero">
+    <div class="home-hero-left">
+      <p class="home-kicker">Style · Beauty · You</p>
+      <h1 class="home-title">The<br>Diva<br><em>Edit</em></h1>
+      <p class="home-tagline">curated for the woman who knows</p>
+    </div>
+    <div class="home-hero-right">
+      <p class="home-desc">Everything a diva needs in one place — fashion, beauty, jewellery, and accessories handpicked for women who refuse to blend in. Shop the edit, own the look.</p>
+      <div class="category-pills">
+        <span class="pill"><span class="pill-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg></span>Clothing</span>
+        <span class="pill"><span class="pill-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-1.5 0-3 .5-3 2v1H7l-1 4h10l-1-4h-2V4c0-1.5-1.5-2-3-2z"/><rect x="5" y="9" width="14" height="13" rx="1"/><path d="M9 14c.5 1 1.5 1.5 3 1.5s2.5-.5 3-1.5"/></svg></span>Makeup</span>
+        <span class="pill"><span class="pill-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Jewellery</span>
+        <span class="pill"><span class="pill-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></span>Accessories</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="shop-wrap">
+
+    <!-- CLOTHING -->
+    <div class="shop-section">
+      <div class="shop-header">
+        <span class="shop-title">Clothing</span>
+        <div class="shop-rule"></div>
+      </div>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/></svg></div><div class="shop-item-name">Dresses</div><div class="shop-item-desc">From brunch to night out — every occasion covered.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/><path d="M8 10h8"/></svg></div><div class="shop-item-name">Tops & Blouses</div><div class="shop-item-desc">Effortless silhouettes, beautiful fabrics.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l1 9H5L6 3z"/><path d="M5 12l-1 9h6l1-9"/><path d="M19 12l1 9h-6l-1-9"/></svg></div><div class="shop-item-name">Bottoms</div><div class="shop-item-desc">Tailored trousers, skirts, and denim edits.</div></div>
+      </div>
+    </div>
+
+    <!-- MAKEUP -->
+    <div class="shop-section">
+      <div class="shop-header">
+        <span class="shop-title">Makeup</span>
+        <div class="shop-rule"></div>
+      </div>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-1.5 0-3 .5-3 2v1H7l-1 4h10l-1-4h-2V4c0-1.5-1.5-2-3-2z"/><rect x="5" y="9" width="14" height="13" rx="1"/><path d="M9 14c.5 1 1.5 1.5 3 1.5s2.5-.5 3-1.5"/></svg></div><div class="shop-item-name">Lips</div><div class="shop-item-desc">Lipsticks, glosses, and liners for every mood.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></div><div class="shop-item-name">Face & Complexion</div><div class="shop-item-desc">Foundation, blush, highlighter, and more.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="shop-item-name">Eyes</div><div class="shop-item-desc">Palettes, mascara, liner, and lash tools.</div></div>
+      </div>
+    </div>
+
+    <!-- JEWELLERY -->
+    <div class="shop-section">
+      <div class="shop-header">
+        <span class="shop-title">Jewellery</span>
+        <div class="shop-rule"></div>
+      </div>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 9V3m0 18v-6M9 12H3m18 0h-6"/><path d="M10.5 10.5L6 6m12 12l-4.5-4.5M13.5 10.5L18 6M6 18l4.5-4.5"/></svg></div><div class="shop-item-name">Necklaces</div><div class="shop-item-desc">Delicate chains to bold statement pieces.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><div class="shop-item-name">Rings & Bracelets</div><div class="shop-item-desc">Stack them, layer them, own them.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 7-9 11L3 10l3-7z"/><path d="M3 10h18"/><path d="M12 3l3 7-3 11-3-11 3-7z"/></svg></div><div class="shop-item-name">Earrings</div><div class="shop-item-desc">Hoops, studs, drops — always on-edit.</div></div>
+      </div>
+    </div>
+
+    <!-- ACCESSORIES -->
+    <div class="shop-section">
+      <div class="shop-header">
+        <span class="shop-title">Accessories</span>
+        <div class="shop-rule"></div>
+      </div>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><div class="shop-item-name">Bags & Purses</div><div class="shop-item-desc">Mini bags to totes — the finishing touch.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M3 7c2-1 4-1 6 1s4 2 6 1M3 17c2 1 4 1 6-1s4-2 6-1"/><path d="M3 7l18 0M3 17h18"/></svg></div><div class="shop-item-name">Sunglasses</div><div class="shop-item-desc">Because every diva needs a good frame.</div></div>
+        <div class="shop-item"><div class="shop-item-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 012-2h12a2 2 0 012 2v6a6 6 0 01-12 0"/><path d="M4 10a6 6 0 006 6v4"/><path d="M10 20H7"/></svg></div><div class="shop-item-name">Scarves & Belts</div><div class="shop-item-desc">The details that define the look.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTACT ROW -->
+  <div class="svc-wrap" style="padding-top:0">
+    <div class="contact-bar">
+      <div class="contact-bar-left">
+        <div class="contact-bar-label">Get in touch</div>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span>
+            <span class="contact-item-val">0620 545 526</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+            <span class="contact-item-val">@the_diva_edit</span>
+          </div>
+        </div>
+      </div>
+      <a href="https://instagram.com/the_diva_edit" target="_blank" class="contact-cta">Shop on Instagram</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SERVICES PAGE — LASH & BROW
+══════════════════════════════════════ -->
+<div class="page" id="services">
+  <div class="svc-wrap">
+
+    <div class="svc-hero">
+      <p class="svc-hero-kicker">Lash Divas · By The Diva Edit</p>
+      <h2 class="svc-hero-title">Lash &amp; <em>Brow</em><br>Services</h2>
+      <p class="svc-hero-sub">Professional brow and lash treatments. Book via Instagram or WhatsApp — we'll take care of the rest.</p>
+    </div>
+
+    <!-- BROW SERVICES — ACCORDION -->
+    <div class="accord-block open">
+      <div class="accord-trigger" onclick="toggleAccord(this)">
+        <div class="accord-left">
+          <span class="accord-title">Brow Services</span>
+          <span class="accord-count">5 treatments</span>
+        </div>
+        <div class="accord-arrow">▾</div>
+      </div>
+      <div class="accord-body">
+        <div class="price-row"><span class="row-label">Eyebrow Thread</span><span class="row-price">R60</span></div>
+        <div class="price-row"><span class="row-label">Eyebrow Tint</span><span class="row-price">R50</span></div>
+        <div class="price-row"><span class="row-label">Brow Lamination</span><span class="row-price">R200</span></div>
+        <div class="price-row"><span class="row-label">Brow Lamination + Tint</span><span class="row-price">R250</span></div>
+        <div class="price-row"><span class="row-label">Lip Thread / Wax</span><span class="row-price">R40</span></div>
+      </div>
+    </div>
+
+    <!-- EYELASH SERVICES — ACCORDION -->
+    <div class="accord-block">
+      <div class="accord-trigger" onclick="toggleAccord(this)">
+        <div class="accord-left">
+          <span class="accord-title">Eyelash Services</span>
+          <span class="accord-count">7 treatments</span>
+        </div>
+        <div class="accord-arrow">▾</div>
+      </div>
+      <div class="accord-body">
+        <div class="price-row"><span class="row-label">Classic Set</span><span class="row-price">R395</span></div>
+        <div class="price-row"><span class="row-label">Hybrid Set</span><span class="row-price">R435</span></div>
+        <div class="price-row"><span class="row-label">YY Set</span><span class="row-price">R460</span></div>
+        <div class="price-row"><span class="row-label">Fox Eye YY Set</span><span class="row-price">R450</span></div>
+        <div class="price-row"><span class="row-label">Volume Set</span><span class="row-price">R500</span></div>
+        <div class="price-row"><span class="row-label">Angel Set</span><span class="row-price">R400</span></div>
+        <div class="price-row"><span class="row-label">Wispy Lash Set</span><span class="row-price">R450</span></div>
+      </div>
+    </div>
+
+    <!-- MAKEUP SERVICES — COMING SOON ACCORDION -->
+    <div class="accord-block cs-block">
+      <div class="accord-trigger" onclick="toggleAccord(this)">
+        <div class="accord-left">
+          <span class="accord-title">Makeup Services</span>
+          <span class="shop-cs-badge"><span class="cs-dot"></span>Coming Soon</span>
+        </div>
+        <div class="accord-arrow">▾</div>
+      </div>
+      <div class="accord-body">
+        <div class="cs-price-row" onclick="openModal()"><span class="row-label">Everyday Glam Look</span><span class="row-cs-tag">Notify Me</span></div>
+        <div class="cs-price-row" onclick="openModal()"><span class="row-label">Occasion Makeup</span><span class="row-cs-tag">Notify Me</span></div>
+        <div class="cs-price-row" onclick="openModal()"><span class="row-label">Bridal Makeup</span><span class="row-cs-tag">Notify Me</span></div>
+        <div class="cs-price-row" onclick="openModal()"><span class="row-label">Full Glam + Lash Combo</span><span class="row-cs-tag">Notify Me</span></div>
+        <div class="cs-notify-bar">
+          <span class="cs-notify-text">Full makeup menu launching soon — be first to know.</span>
+          <button class="notify-btn" onclick="openModal()">Notify Me</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-bar" style="margin-top:40px">
+      <div class="contact-bar-left">
+        <div class="contact-bar-label">Book an appointment</div>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span>
+            <span class="contact-item-val">0620 545 526</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+            <span class="contact-item-val">@the_diva_edit</span>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/27620545526" target="_blank" class="contact-cta">WhatsApp Us</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">✦ The Diva Edit</div>
+  <div class="footer-copy">© 2026 · @the_diva_edit · All rights reserved</div>
+</footer>
+
+<!-- ── NOTIFY MODAL ── -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="modal-eyebrow">Makeup Services</p>
+    <h3 class="modal-title">Be first to know</h3>
+    <p class="modal-sub">Drop your WhatsApp number or email and we'll let you know the moment makeup services go live.</p>
+    <input class="modal-input" type="text" placeholder="Email or WhatsApp number" id="notify-input">
+    <button class="modal-submit" onclick="submitNotify()">Notify Me When Ready</button>
+    <p class="modal-success" id="modal-success">You're on the list ✦</p>
+  </div>
+</div>
+
+<script>
+  /* ── PAGE SWITCHING ── */
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  /* ── ACCORDION ── */
+  function toggleAccord(trigger) {
+    const block = trigger.closest('.accord-block');
+    block.classList.toggle('open');
+  }
+
+  /* ── MODAL ── */
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('notify-input').value = '';
+    document.getElementById('notify-input').style.display = '';
+    document.querySelector('.modal-submit').style.display = '';
+    document.getElementById('modal-success').style.display = 'none';
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+  function submitNotify() {
+    const val = document.getElementById('notify-input').value.trim();
+    if (!val) return;
+    document.getElementById('notify-input').style.display = 'none';
+    document.querySelector('.modal-submit').style.display = 'none';
+    document.getElementById('modal-success').style.display = 'block';
+  }
+
+  /* ── SPARKLE CANVAS ── */
+  (function(){
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    const colors = ['#e8a0b0','#f0c8d2','#d4607c','#f8d8e0','#c9748a'];
+    let W, H, sparks = [];
+
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function rand(a,b){ return a + Math.random()*(b-a); }
+
+    function Spark(){
+      this.reset();
+    }
+    Spark.prototype.reset = function(){
+      this.x = rand(0, W);
+      this.y = rand(0, H);
+      this.size = rand(1, 3.5);
+      this.color = colors[Math.floor(Math.random()*colors.length)];
+      this.alpha = 0;
+      this.alphaDir = rand(0.003, 0.012);
+      this.twinkle = rand(0, Math.PI*2);
+      this.twinkleSpeed = rand(0.01, 0.04);
+      this.vx = rand(-0.12, 0.12);
+      this.vy = rand(-0.18, -0.04);
+    };
+
+    for(let i=0;i<90;i++){
+      const s = new Spark();
+      s.alpha = Math.random();
+      sparks.push(s);
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      sparks.forEach(s => {
+        s.twinkle += s.twinkleSpeed;
+        s.alpha += s.alphaDir * Math.sin(s.twinkle);
+        if(s.alpha > 1){ s.alpha=1; s.alphaDir*=-1; }
+        if(s.alpha < 0){ s.reset(); return; }
+        s.x += s.vx;
+        s.y += s.vy;
+        if(s.y < -10 || s.x < -10 || s.x > W+10) s.reset();
+
+        ctx.save();
+        ctx.globalAlpha = s.alpha * 0.7;
+        ctx.fillStyle = s.color;
+        // draw a 4-point star
+        const r = s.size, r2 = r*0.4;
+        ctx.beginPath();
+        for(let p=0;p<8;p++){
+          const angle = (p/8)*Math.PI*2 - Math.PI/2;
+          const dist  = p%2===0 ? r : r2;
+          const px = s.x + Math.cos(angle)*dist;
+          const py = s.y + Math.sin(angle)*dist;
+          p===0 ? ctx.moveTo(px,py) : ctx.lineTo(px,py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+</script>
+
+</body>
+</html>
